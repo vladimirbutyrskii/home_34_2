@@ -1,4 +1,55 @@
-ДОМАШНЕЕ ЗАДАНИЕ 34.2  (Продолжение ДЗ 30.1, 30.2, 31, 32.1, 32.2, 33)   
+### ДОМАШНЕЕ ЗАДАНИЕ 34.2  (Продолжение ДЗ 30.1, 30.2, 31, 32.1, 32.2, 33)   
+
+Для выполнения задания использован проект на курсе DRF.
+
+Описан файл docker-compose для запуска всех частей проекта единой командой.
+
+### Быстрый запуск через Docker Compose
+
+Предварительно установленны Docker и Docker Compose 
+
+### Шаги для запуска
+
+1. **Клонировать репозиторий и перейти в папку проекта**
+- git clone https://github.com/vladimirbutyrskii/home_34_2.git  
+- cd home_34_2
+2. **Настроить переменные окружения**
+3. **Скопировать файл .env**
+4. **Указать реальные значения для SECRET_KEY, POSTGRES_PASSWORD, REDIS_PASSWORD и ключей Stripe**
+5. **Запустить все сервисы одной командой:**  
+- docker-compose up -d --build  
+
+Эта команда запустит:  
+- PostgreSQL (данные сохраняются в volume)
+- Redis (данные кеша сохраняются в volume)
+- Django-приложение (на порту 8000)
+- Celery worker (фоновые задачи)
+- Celery Beat (периодические задачи)
+6. **Создать суперпользователя**
+
+- docker exec -it home34_2_app python manage.py createsuperuser  
+7. **Проверить работу:**
+
+- Откройте http://localhost:8000
+
+- Админка: http://localhost:8000/admin
+
+- Документация API (drf-spectacular): http://localhost:8000/api/schema/swagger-ui/
+
+### Управление проектом
+1. **Просмотр логов:**
+
+- docker-compose logs -f        # все сервисы
+- docker-compose logs -f celery # только Celery
+2. **Остановка:**
+- docker-compose down
+3. **Остановка с удалением томов (сброс БД и Redis):**
+- docker-compose down -v
+4. **Масштабирование:**
+- docker-compose up -d --scale app=3 --scale celery=2
+
+
+### ДОМАШНЕЕ ЗАДАНИЕ 33
 
 Задание 1  
 
@@ -34,7 +85,7 @@
 
 
 
-ДОМАШНЕЕ ЗАДАНИЕ 32.2 (Продолжение ДЗ 30.1, 30.2, 31, 32.1)
+### ДОМАШНЕЕ ЗАДАНИЕ 32.2 (Продолжение ДЗ 30.1, 30.2, 31, 32.1)
 
 Задание 1  
 
@@ -60,7 +111,7 @@ https://stripe.com/docs/terminal/references/testing#standard-test-cards.
 
  
 
-ДОМАШНЕЕ ЗАДАНИЕ 32.1  
+### ДОМАШНЕЕ ЗАДАНИЕ 32.1  
 
 Задание 1  
 
@@ -100,7 +151,7 @@ https://stripe.com/docs/terminal/references/testing#standard-test-cards.
 Написаны тесты на все имеющиеся эндпоинты в проекте.  
 
 
-ДОМАШНЕЕ ЗАДАНИЕ 31 (Продолжение ДЗ 30.1 и 30.2)
+### ДОМАШНЕЕ ЗАДАНИЕ 31 (Продолжение ДЗ 30.1 и 30.2)
 
 Задание 1  
 
